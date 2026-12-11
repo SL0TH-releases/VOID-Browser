@@ -127,7 +127,7 @@ class MainActivity : Activity() {
         address = EditText(this).apply {
             setSingleLine(true)
             textSize = 15f
-            setTextColor(text)
+            setTextColor(this@MainActivity.text)
             setHintTextColor(muted)
             hint = "Search or enter address"
             setPadding(dp(4), 0, dp(4), 0)
@@ -222,7 +222,7 @@ class MainActivity : Activity() {
     }
 
     private fun buildHomeView(): View {
-        val scroll = ScrollView(this).apply { fillViewport = true }
+        val scroll = ScrollView(this).apply { isFillViewport = true }
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
@@ -241,16 +241,16 @@ class MainActivity : Activity() {
         val search = EditText(this).apply {
             hint = "Search or enter a website"
             textSize = 15f
-            setTextColor(text)
+            setTextColor(this@MainActivity.text)
             setHintTextColor(muted)
-            singleLine = true
+            setSingleLine(true)
             imeOptions = EditorInfo.IME_ACTION_GO
             inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI
             setPadding(dp(16), 0, dp(16), 0)
             background = rounded(panel, dp(16), line)
-            setOnEditorActionListener { _, actionId, _ ->
+            setOnEditorActionListener { searchView, actionId, _ ->
                 if (actionId == EditorInfo.IME_ACTION_GO || actionId == EditorInfo.IME_ACTION_DONE) {
-                    navigate(search.text.toString())
+                    navigate(searchView.text.toString())
                     true
                 } else false
             }
@@ -347,7 +347,7 @@ class MainActivity : Activity() {
                     tab.title = view.title ?: "Loading…"
                     if (currentTab()?.id == tab.id) {
                         address.setText(url)
-                        progress.visibility = View.VISIBLE
+                        this@MainActivity.progress.visibility = View.VISIBLE
                         updateBookmarkButton()
                     }
                 }
@@ -358,7 +358,7 @@ class MainActivity : Activity() {
                     recordHistory(SavedPage(tab.title, url))
                     if (currentTab()?.id == tab.id) {
                         address.setText(url)
-                        progress.visibility = View.INVISIBLE
+                        this@MainActivity.progress.visibility = View.INVISIBLE
                         updateNavigation()
                         updateBookmarkButton()
                     }
@@ -366,7 +366,7 @@ class MainActivity : Activity() {
 
                 override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
                     if (request.isForMainFrame && currentTab()?.id == tab.id) {
-                        progress.visibility = View.INVISIBLE
+                        this@MainActivity.progress.visibility = View.INVISIBLE
                         Toast.makeText(this@MainActivity, "This page couldn't be loaded. Check your connection.", Toast.LENGTH_SHORT).show()
                     }
                 }
@@ -374,8 +374,8 @@ class MainActivity : Activity() {
             webChromeClient = object : WebChromeClient() {
                 override fun onProgressChanged(view: WebView, newProgress: Int) {
                     if (currentTab()?.id == tab.id) {
-                        progress.progress = newProgress
-                        progress.visibility = if (newProgress >= 100) View.INVISIBLE else View.VISIBLE
+                        this@MainActivity.progress.progress = newProgress
+                        this@MainActivity.progress.visibility = if (newProgress >= 100) View.INVISIBLE else View.VISIBLE
                     }
                 }
 
