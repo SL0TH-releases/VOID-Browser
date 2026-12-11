@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.void.browser.mobile"
+    namespace = "com.sloth.browser.mobile"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.void.browser.mobile"
+        applicationId = "com.sloth.browser.mobile"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
